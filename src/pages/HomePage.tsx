@@ -114,15 +114,42 @@ function HomePage() {
           gradient={{ from: 'orange', to: 'pink' }}
           size="sm"
           onClick={handleClear}
+          className={styles.clearButton}
         >
           消去
         </Button>
-        <Text size="sm" color={noOfCharOfTateTweet > 140 ? 'red' : 'black'}>
-          変換後文字数：{formatNumberToString(noOfCharOfTateTweet)}[全角]
-        </Text>
-        <Text size="sm" color={noOfLinesAfterConversion > 15 ? 'red' : 'black'}>
-          変換後行数[全角]：{formatNumberToString(noOfLinesAfterConversion)}
-        </Text>
+        <div className={styles.counts}>
+          <Text
+            component="span"
+            size="sm"
+            color={noOfCharOfTateTweet > 140 ? 'red' : 'black'}
+            className={styles.countLabel}
+          >
+            変換後文字数[全角]：
+          </Text>
+          <Text
+            component="span"
+            size="sm"
+            color={noOfCharOfTateTweet > 140 ? 'red' : 'black'}
+          >
+            {formatNumberToString(noOfCharOfTateTweet)}
+          </Text>
+          <Text
+            component="span"
+            size="sm"
+            color={noOfLinesAfterConversion > 15 ? 'red' : 'black'}
+            className={styles.countLabel}
+          >
+            変換後行数[全角]：
+          </Text>
+          <Text
+            component="span"
+            size="sm"
+            color={noOfLinesAfterConversion > 15 ? 'red' : 'black'}
+          >
+            {formatNumberToString(noOfLinesAfterConversion)}
+          </Text>
+        </div>
       </div>
       <Space h="md" />
       {noOfCharOfTateTweet > 140 ? (

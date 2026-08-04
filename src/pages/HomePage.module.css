@@ -8,3 +8,32 @@
   align-items: center;
   margin-top: 0.5rem;
 }
+
+/* 文字数・行数のまとまり。ラベル(コロン)と数値を列で揃える */
+.counts {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: 0.25rem 0.5rem;
+  align-items: center;
+}
+
+/* ラベルは右揃えにしてコロン位置（＝数値の開始位置）を揃える */
+.countLabel {
+  text-align: right;
+}
+
+/* モバイルは「消去」ボタンの右の余白に、文字数・行数を縦2行で並べる */
+@media (max-width: 768px) {
+  .buttons {
+    gap: 0.5rem;
+  }
+  .counts {
+    grid-template-columns: max-content max-content;
+    justify-content: start;
+  }
+}
+
+/* 右のテキストに押されて「消去」が折り返し・潰れるのを防ぐ */
+.clearButton {
+  flex-shrink: 0;
+}
